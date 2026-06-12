@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝑴𝒂𝒓𝒊𝒂𝒎 - Contact Me</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 25%, #fff5ee 50%, #ffe4e1 75%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.3);
+            font-size: 20px;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 
+                0 20px 60px rgba(255, 182, 193, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.5),
+                inset 0 0 30px rgba(255, 240, 245, 0.5);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            border: 2px solid rgba(255, 192, 203, 0.3);
+        }
+
+        .profile-section {
+            margin-bottom: 35px;
+        }
+
+        .avatar-ring {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffb6c1, #ffc0cb, #ff69b4, #ffb6c1);
+            padding: 4px;
+            margin: 0 auto 20px;
+            animation: shimmer 3s infinite;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #ff69b4;
+            border: 3px solid white;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #c71585);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-shadow: none;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 25px auto;
+            border-radius: 2px;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        /* TikTok Style */
+        .tiktok {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            border-color: #ff0050;
+        }
+
+        .tiktok:hover {
+            background: linear-gradient(135deg, #ff0050, #000000);
+            border-color: #ff0050;
+            box-shadow: 0 15px 35px rgba(255, 0, 80, 0.4);
+        }
+
+        /* YouTube Style */
+        .youtube {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            border-color: #ff0000;
+        }
+
+        .youtube:hover {
+            background: linear-gradient(135deg, #ff0000, #000000);
+            border-color: #ff0000;
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Snapchat Style */
+        .snapchat {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: #fffc00;
+            border-color: #fffc00;
+        }
+
+        .snapchat:hover {
+            background: linear-gradient(135deg, #fffc00, #000000);
+            color: #000;
+            border-color: #fffc00;
+            box-shadow: 0 15px 35px rgba(255, 252, 0, 0.4);
+        }
+
+        .icon {
+            font-size: 22px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 300;
+        }
+
+        .footer i {
+            color: #ff69b4;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 35px 25px;
+                margin: 20px;
+            }
+            .name {
+                font-size: 32px;
+            }
+            .social-link {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="main-container">
+        <div class="profile-section">
+            <div class="avatar-ring">
+                <div class="avatar">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+            <h1 class="name">𝑴𝒂𝒓𝒊𝒂𝒎</h1>
+            <p class="subtitle">✨ Contact Me ✨</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="links-container">
+            <a href="https://www.tiktok.com/@maryomamohamed141" target="_blank" class="social-link tiktok">
+                <i class="fab fa-tiktok icon"></i>
+                <span>TikTok</span>
+            </a>
+
+            <a href="https://www.youtube.com/@%D9%85%D8%B1%D9%8A%D9%85%D8%AD%D9%85%D8%AF%D8%A7%D8%AD%D9%85%D8%AF-%D9%868%D8%B4" target="_blank" class="social-link youtube">
+                <i class="fab fa-youtube icon"></i>
+                <span>YouTube</span>
+            </a>
+
+            <a href="https://www.snapchat.com/add/mariamandayamoh" target="_blank" class="social-link snapchat">
+                <i class="fab fa-snapchat icon"></i>
+                <span>Snapchat</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            Made with <i class="fas fa-heart"></i> for 𝑴𝒂𝒓𝒊𝒂𝒎
+        </div>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['💗', '💖', '💕', '💝', '💓', '💞'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        // Add sparkle effect on click
+        document.addEventListener('click', (e) => {
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = e.clientX + Math.random() * 40 - 20 + 'px';
+                sparkle.style.top = e.clientY + Math.random() * 40 - 20 + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        });
+    </script>
+</body>
+</html>
